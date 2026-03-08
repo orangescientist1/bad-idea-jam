@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://chycavbu43u13"]
+
+[ext_resource type="Script" uid="uid://d3rv7c8i1eh4m" path="res://box.gd" id="1_3n43a"]
+[ext_resource type="Texture2D" uid="uid://cey1ngiv0v8wq" path="res://Materials/Cardboard002_4K_Color.jpg" id="2_jjbh2"]
+[ext_resource type="Texture2D" uid="uid://bn0145gl7acmk" path="res://Materials/Cardboard002_4K_NormalDX.jpg" id="3_amiuo"]
+[ext_resource type="Texture2D" uid="uid://cjcr2k4ccbtxs" path="res://Materials/Cardboard002_4K_Roughness.jpg" id="4_wj1a8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4c57u"]
+cull_mode = 1
+albedo_color = Color(1, 0.79607844, 0.7764706, 1)
+albedo_texture = ExtResource("2_jjbh2")
+roughness_texture = ExtResource("4_wj1a8")
+normal_enabled = true
+normal_texture = ExtResource("3_amiuo")
+
+[sub_resource type="BoxMesh" id="BoxMesh_a202f"]
+material = SubResource("StandardMaterial3D_4c57u")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_7dm0k"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+backface_collision = true
+
+[node name="Box" type="CharacterBody3D" unique_id=185507275]
+motion_mode = 1
+script = ExtResource("1_3n43a")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1141890107]
+mesh = SubResource("BoxMesh_a202f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=766171300]
+shape = SubResource("ConcavePolygonShape3D_7dm0k")

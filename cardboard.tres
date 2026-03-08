@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cmqcrgp1tpxim"]
+
+[ext_resource type="Texture2D" uid="uid://cey1ngiv0v8wq" path="res://Materials/Cardboard002_4K_Color.jpg" id="1_b0gj7"]
+[ext_resource type="Texture2D" uid="uid://bn0145gl7acmk" path="res://Materials/Cardboard002_4K_NormalDX.jpg" id="2_eursl"]
+[ext_resource type="Texture2D" uid="uid://cjcr2k4ccbtxs" path="res://Materials/Cardboard002_4K_Roughness.jpg" id="3_5vfum"]
+
+[resource]
+cull_mode = 1
+albedo_color = Color(1, 0.79607844, 0.7764706, 1)
+albedo_texture = ExtResource("1_b0gj7")
+roughness_texture = ExtResource("3_5vfum")
+normal_enabled = true
+normal_texture = ExtResource("2_eursl")

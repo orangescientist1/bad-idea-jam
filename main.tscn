@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cqxotylkfpk4y"]
+
+[ext_resource type="Texture2D" uid="uid://dicv2xsflrbxt" path="res://qwantani_mid_morning_puresky_4k.exr" id="1_lquwl"]
+[ext_resource type="PackedScene" uid="uid://cagpgjgbwccxr" path="res://ball.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://chycavbu43u13" path="res://box.tscn" id="3_1bvp3"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_7mycd"]
+panorama = ExtResource("1_lquwl")
+
+[sub_resource type="Sky" id="Sky_5vw27"]
+sky_material = SubResource("PanoramaSkyMaterial_7mycd")
+
+[sub_resource type="Environment" id="Environment_5vw27"]
+background_mode = 2
+sky = SubResource("Sky_5vw27")
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="Main" type="Node3D" unique_id=1793436931]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1536272756]
+environment = SubResource("Environment_5vw27")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1699388695]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1754209412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5324969)
+
+[node name="Ball" parent="." unique_id=1878699014 instance=ExtResource("2_h2yge")]
+
+[node name="Box" parent="." unique_id=185507275 instance=ExtResource("3_1bvp3")]

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cagpgjgbwccxr"]
+
+[ext_resource type="Texture2D" uid="uid://b7ja6oxdgsm1q" path="res://Materials/4K-Brass_Height.jpg" id="1_ktgx5"]
+[ext_resource type="Texture2D" uid="uid://cdxwhrdvpotmj" path="res://Materials/4K-Brass_Metallic.jpg" id="2_hgol0"]
+[ext_resource type="Texture2D" uid="uid://bg8x6eqw3sdfy" path="res://Materials/4K_old_copper_roughness.png" id="3_n5601"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kek77"]
+metallic = 1.0
+metallic_texture = ExtResource("2_hgol0")
+roughness_texture = ExtResource("3_n5601")
+normal_enabled = true
+normal_texture = ExtResource("1_ktgx5")
+heightmap_enabled = true
+heightmap_texture = ExtResource("1_ktgx5")
+
+[sub_resource type="SphereMesh" id="SphereMesh_ig7tw"]
+material = SubResource("StandardMaterial3D_kek77")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ig7tw"]
+
+[node name="Ball" type="RigidBody3D" unique_id=1878699014]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1139430398]
+transform = Transform3D(0.305, 0, 0, 0, 0.305, 0, 0, 0, 0.305, 0, 0, 0)
+mesh = SubResource("SphereMesh_ig7tw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1130104733]
+transform = Transform3D(0.305, 0, 0, 0, 0.305, 0, 0, 0, 0.305, 0, 0, 0)
+shape = SubResource("SphereShape3D_ig7tw")
